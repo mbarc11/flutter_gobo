@@ -7,3 +7,4 @@ export 'src/game/gobo_game.dart';
 export 'src/game/gobo.dart';
 export 'src/models/models.dart';
 export 'src/symbols/symbols.dart';
+export 'src/theme/gobo_visual_theme.dart';

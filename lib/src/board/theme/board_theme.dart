@@ -5,8 +5,27 @@ class BoardTheme {
   final Paint paint;
   final BoardAxisLabels labels;
 
+  void renderBackground(Canvas canvas, BoardComponent board) {
+    canvas.drawRect(Rect.fromLTWH(0, 0, board.size.x, board.size.y), paint);
+  }
+
+  void renderForeground(Canvas canvas, BoardComponent board) {}
+
+  Future<void> onLoad() async {}
+
   double lineThickness(BoardComponent board, {int? x, int? y}) {
     return board.width * 0.3 / 140 * 19 / board.boardSize;
+  }
+
+  Paint linePaint(BoardComponent board, {int? x, int? y}) {
+    return Paint()
+      ..color = const Color.fromRGBO(0, 0, 0, 1)
+      ..strokeWidth = lineThickness(board, x: x, y: y)
+      ..strokeCap = StrokeCap.square;
+  }
+
+  Paint starPointPaint(BoardComponent board) {
+    return Paint()..color = const Color.fromRGBO(0, 0, 0, 1);
   }
 
   double startPointRadius(BoardComponent board) {
@@ -38,8 +57,5 @@ class BoardTheme {
     return false;
   }
 
-  BoardTheme({
-    required this.paint,
-    this.labels = const BoardAxisLabels.none(),
-  });
+  BoardTheme({required this.paint, this.labels = const BoardAxisLabels.none()});
 }

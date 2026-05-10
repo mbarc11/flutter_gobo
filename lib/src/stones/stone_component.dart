@@ -36,8 +36,9 @@ class StoneComponent extends CircleComponent with Snapshot {
   // TODO: Do I really need to override this?
   @override
   set opacity(double value) {
+    final alpha = (value.clamp(0.0, 1.0) * 255).round();
     for (final paintLayer in paintLayers) {
-      paintLayer.color = paintLayer.color.withOpacity(value);
+      paintLayer.color = paintLayer.color.withAlpha(alpha);
     }
   }
 

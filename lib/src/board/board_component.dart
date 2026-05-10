@@ -106,36 +106,40 @@ class BoardComponent extends RectangleComponent {
 
   @override
   set size(Vector2 size) {
-    scale =
-        Vector2(size.x / referenceBoardWidth, size.y / referenceBoardHeight);
+    scale = Vector2(
+      size.x / referenceBoardWidth,
+      size.y / referenceBoardHeight,
+    );
   }
 
   @override
   Future<void> onLoad() async {
-    super.onLoad();
+    await super.onLoad();
 
-    _addAxisLabels();
+    await theme.onLoad();
+    await _addAxisLabels();
   }
 
   @override
   void render(Canvas canvas) {
     super.render(canvas);
-    canvas.drawRect(size.toRect(), theme.paint);
+    theme.renderBackground(canvas, this);
 
     // draw horizontal lines
     List.generate(
       boardSize,
       (i) => {
         canvas.drawLine(
-          Offset(intersectionWidth / 2,
-              i * intersectionHeight + intersectionHeight / 2),
-          Offset(size.x - intersectionWidth / 2,
-              i * intersectionHeight + intersectionHeight / 2),
-          Paint()
-            ..color = const Color.fromRGBO(0, 0, 0, 1)
-            ..strokeWidth = lineThickness(y: i)
-            ..strokeCap = StrokeCap.square,
-        )
+          Offset(
+            intersectionWidth / 2,
+            i * intersectionHeight + intersectionHeight / 2,
+          ),
+          Offset(
+            size.x - intersectionWidth / 2,
+            i * intersectionHeight + intersectionHeight / 2,
+          ),
+          theme.linePaint(this, y: i),
+        ),
       },
     );
 
@@ -144,15 +148,16 @@ class BoardComponent extends RectangleComponent {
       boardSize,
       (i) => {
         canvas.drawLine(
-          Offset(i * intersectionWidth + intersectionWidth / 2,
-              intersectionHeight / 2),
-          Offset(i * intersectionWidth + intersectionWidth / 2,
-              size.y - intersectionHeight / 2),
-          Paint()
-            ..color = const Color.fromRGBO(0, 0, 0, 1)
-            ..strokeWidth = lineThickness(x: i)
-            ..strokeCap = StrokeCap.square,
-        )
+          Offset(
+            i * intersectionWidth + intersectionWidth / 2,
+            intersectionHeight / 2,
+          ),
+          Offset(
+            i * intersectionWidth + intersectionWidth / 2,
+            size.y - intersectionHeight / 2,
+          ),
+          theme.linePaint(this, x: i),
+        ),
       },
     );
 
@@ -166,16 +171,19 @@ class BoardComponent extends RectangleComponent {
             if (isStarPoint(x, y))
               {
                 canvas.drawCircle(
-                  Offset(x * intersectionWidth + intersectionWidth / 2,
-                      y * intersectionHeight + intersectionHeight / 2),
+                  Offset(
+                    x * intersectionWidth + intersectionWidth / 2,
+                    y * intersectionHeight + intersectionHeight / 2,
+                  ),
                   startPointRadius,
-                  Paint()..color = const Color.fromRGBO(0, 0, 0, 1),
-                )
-              }
+                  theme.starPointPaint(this),
+                ),
+              },
           },
-        )
+        ),
       },
     );
+    theme.renderForeground(canvas, this);
   }
 
   /// Converts an event position to a coordinate on the board.

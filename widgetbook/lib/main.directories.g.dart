@@ -18,6 +18,8 @@ import 'package:widgetbook_flutter_gobo/stone.dart'
     as _widgetbook_flutter_gobo_stone;
 import 'package:widgetbook_flutter_gobo/symbol.dart'
     as _widgetbook_flutter_gobo_symbol;
+import 'package:widgetbook_flutter_gobo/theme_catalogue.dart'
+    as _widgetbook_flutter_gobo_theme_catalogue;
 
 final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookComponent(
@@ -46,6 +48,14 @@ final directories = <_widgetbook.WidgetbookNode>[
     useCase: _widgetbook.WidgetbookUseCase(
       name: 'Game Editor',
       builder: _widgetbook_flutter_gobo_game_editor.buildGameEditor,
+    ),
+  ),
+  _widgetbook.WidgetbookLeafComponent(
+    name: 'GoboVisualTheme',
+    useCase: _widgetbook.WidgetbookUseCase(
+      name: 'Visual Catalogue',
+      builder:
+          _widgetbook_flutter_gobo_theme_catalogue.buildThemeCatalogueUseCase,
     ),
   ),
   _widgetbook.WidgetbookComponent(
